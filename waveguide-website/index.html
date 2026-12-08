@@ -3,558 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="logo-mark.png">
-<title>WaveGuide Event Solutions</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="WaveGuide Event Solutions – Veranstaltungstechnik aus StereoMike und SpotLight. Ton, Licht, Video, Bühne und Strom aus einer Hand.">
+<meta name="robots" content="noindex, nofollow">
+<title>WaveGuide Testseite</title>
+<meta name="description" content="WaveGuide Event Solutions – Veranstaltungstechnik für Festivals und Industrieveranstaltungen. Ton, Licht, Video, Bühne und Strom aus einer Hand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
-/* Layout: Apple-artige Produktseite, dunkle Bühne. Volle Bänder, zentrierter Inhalt (max 1120), große Display-Typo, Bento-Raster, horizontale Galerie. */
-:root{
-  color-scheme: dark;
-  --stage:#000;          /* Seitengrund, schwarz wie ein Saal mit Licht aus */
-  --video:#2b2d31;       /* exakt der Hintergrund des Fusions-Videos */
-  --panel:#141518;       /* Kacheln */
-  --panel-2:#1c1e22;
-  --line:#2a2d33;
-  --fg:#f5f5f7;
-  --fg-2:#a1a4ab;
-  --fg-3:#6c7079;
-  --wave:#4ea1ff;        /* Logo-Blau, Dark-Variante */
-  --wave-deep:#1f6fe0;
-  --display:"Archivo", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --text:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --wrap:1120px;
-  --r-lg:28px;
-  --r-md:18px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--stage);color:var(--fg);font-family:var(--text);font-size:17px;line-height:1.47;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(0,0,0,.8)}
-img,video{max-width:100%;display:block}
+:root{color-scheme:dark;--bg:#05070c;--bg2:#0b1020;--ink:#f2f5fa;--mute:#9aa6bd;--blue:#4da3ff;--blue2:#1f6fd6;--beam:#ffd84d;--line:#1d2740}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;font-stretch:100%;margin:0;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:calc(var(--wrap) + 32px);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-stretch:112%;margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.04}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:21px}
 p{margin:0}
-.eyebrow{font-family:var(--display);font-stretch:118%;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--wave)}
-.lead{font-size:clamp(19px,2.1vw,24px);line-height:1.38;color:var(--fg-2);font-weight:500;max-width:34em}
-.lead strong{color:var(--fg);font-weight:600}
-:focus-visible{outline:2px solid var(--wave);outline-offset:3px;border-radius:6px}
+.lead{color:var(--mute);font-size:19px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--blue);transition:background .2s,color .2s}
+.btn.solid{background:var(--blue);color:#04101f}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--beam);outline-offset:3px}
 
-/* Nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
-.nav .brand img{height:24px;width:auto}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px}
-.nav ul a{text-decoration:none;color:#d2d2d7;transition:color .2s}
-.nav ul a:hover{color:#fff}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--wave-deep);color:#fff;text-decoration:none;font-weight:500;font-size:13px;padding:6px 14px;border:0;cursor:pointer;font-family:var(--text);transition:background .2s}
-.pill:hover{background:#2d7ff0}
-.pill.lg{font-size:17px;padding:12px 24px}
-.link{color:var(--wave);text-decoration:none;font-size:17px}
-.link:hover{text-decoration:underline}
-.link::after{content:" ›"}
-@media (max-width:760px){.nav ul{display:none}.nav .pill{margin-left:auto}}
+/* Navigation */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+nav .logo img{height:30px;width:auto}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+.lang a{padding:6px 11px;text-decoration:none;color:var(--mute)}
+.lang a[aria-current]{color:var(--ink);background:var(--line);border-radius:999px}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 
-/* Hero */
-.hero{background:var(--video);text-align:center;padding-block:56px 0;overflow:hidden}
-.hero .eyebrow{color:#c9ccd2}
-.hero h1{font-size:clamp(44px,8.4vw,104px);font-weight:800;margin-top:14px}
-.hero h1 .w{color:var(--wave)}
-.hero .lead{margin:20px auto 0;color:#c4c7cd}
-.hero .ctas{display:flex;gap:28px;justify-content:center;align-items:center;margin-top:28px;flex-wrap:wrap}
-.hero .film{position:relative;max-width:1180px;margin:36px auto 0;aspect-ratio:16/9}
-.hero .film video,.hero .film img{width:100%;height:100%;object-fit:cover}
-.hero .film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--video) 0,transparent 8%,transparent 92%,var(--video) 100%),linear-gradient(180deg,transparent 80%,var(--video))}
-.replay{position:absolute;right:16px;bottom:16px;z-index:2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;font:500 13px var(--text);padding:7px 14px;cursor:pointer;backdrop-filter:blur(10px)}
-.replay:hover{background:rgba(255,255,255,.2)}
+/* Hero-Bühne */
+.stage{position:relative;min-height:min(92svh,900px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.stage .photo{position:absolute;inset:0;background:url(rt-show.webp) center 35%/cover;opacity:.38;z-index:-3}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.15) 0%,rgba(5,7,12,.2) 45%,var(--bg) 96%);z-index:-1}
+.stage svg.rig{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 260px at var(--x,70%) var(--y,40%),rgba(255,255,255,.10),transparent 70%);pointer-events:none}
+.beam{transform-box:view-box;animation:sweep 9s ease-in-out infinite alternate}
+.beam:nth-of-type(2n){animation-duration:11s;animation-delay:-3s}
+.beam:nth-of-type(3n){animation-duration:13s;animation-delay:-6s}
+@keyframes sweep{from{transform:rotate(var(--a,-14deg))}to{transform:rotate(var(--b,14deg))}}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end;width:100%}
+.hero .kicker{color:var(--blue);font-weight:700;margin-bottom:18px}
+.hero h1{max-width:12ch}
+.hero .lead{margin-top:22px;color:#c9d2e3}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts b{font-stretch:125%}
+.facts span{color:var(--mute);text-align:right}
 
-/* Bundle statement (scroll lights words) */
-.bundle{padding-block:clamp(90px,14vw,170px)}
-.bundle h2{font-size:clamp(40px,7vw,88px);font-weight:800;line-height:1.02}
-.bundle h2 span{display:block;color:var(--fg);transition:color .5s}
-.js .bundle h2 span{color:#2e3036}
-.js .bundle h2 span.on{color:var(--fg)}
-.js .bundle h2 span.on.b{color:var(--wave)}
-.bundle .lead{margin-top:32px}
+/* Wellen-Kabel */
+.cable{display:block;width:100%;height:60px}
+.cable path{fill:none;stroke:var(--blue);stroke-width:2;opacity:.7}
 
-/* Fusion (kompakt) */
-.fusion{background:var(--panel);border-block:1px solid var(--line);padding-block:clamp(64px,9vw,110px)}
-.fusion-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.owners{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3}
-.owners img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.owners figcaption{position:absolute;left:16px;bottom:16px;font:600 13px var(--text);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
-.fusion-txt h2{font-size:clamp(32px,4.6vw,56px);font-weight:800;margin-top:12px}
-.fusion-txt .lead{margin-top:16px;font-size:clamp(17px,1.7vw,20px)}
-.logo-eq{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
-.logo-eq .lg{height:56px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px 10px}
-.logo-eq .lg img{height:100%;width:auto;object-fit:contain}
-.logo-eq .lg.stereo{background:#fff}
-.logo-eq .lg.spot{background:#000;border:1px solid var(--line)}
-.logo-eq .lg.wg{height:48px;padding:0}
-.logo-eq .op{font-family:var(--display);font-weight:800;font-size:22px;color:var(--fg-3)}
-.owners-note{margin-top:22px;color:var(--fg-2);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
-.owners-note b{color:var(--fg);font-weight:600}
-@media (max-width:860px){.fusion-grid{grid-template-columns:1fr}}
+/* Zielgruppen */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.aud{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.aud img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.aud::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 20%,rgba(5,7,12,.92) 75%)}
+.aud{isolation:isolate}
+.aud h3{font-size:clamp(26px,3vw,36px)}
+.aud p{color:#c9d2e3;margin-top:10px;max-width:46ch}
+.aud ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.aud li{font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px}
 
-/* Section heads */
-.sec{padding-block:clamp(90px,12vw,150px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.sec-head h2{font-size:clamp(30px,5.4vw,64px);hyphens:auto;overflow-wrap:break-word;font-weight:800;margin-top:10px;max-width:14em}
-.sec-head .lead{max-width:24em;font-size:19px}
+/* Leistungen */
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:44px}
+.svc article{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.svc .t{padding:18px 18px 22px}
+.svc .g{color:var(--blue);font-size:14px;font-weight:700}
+.svc h3{margin:6px 0 8px;font-size:19px}
+.svc p{color:var(--mute);font-size:15px}
 
-/* Bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.tile{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--panel);min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;min-width:0}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.04)}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82))}
-.tile .txt{padding:28px}
-.tile h3{font-size:clamp(26px,3vw,34px);font-weight:800}
-.tile p{color:#c7c9ce;margin-top:8px;font-size:16px;max-width:30em}
-.tile .tag{font-family:var(--display);font-stretch:118%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wave);margin-bottom:10px}
-.t-a{grid-column:span 4;min-height:520px}
-.t-b{grid-column:span 2;min-height:520px}
-.t-c,.t-d,.t-e{grid-column:span 2}
-@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.t-a{grid-column:span 2;min-height:440px}.t-b,.t-c,.t-d,.t-e{grid-column:span 1;min-height:340px}.t-e{grid-column:span 2}}
-@media (max-width:560px){.bento{grid-template-columns:1fr}.t-a,.t-b,.t-c,.t-d,.t-e{grid-column:span 1;min-height:340px}}
-
-.demo{position:absolute;top:14px;left:14px;z-index:3;font:600 11px var(--text);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:4px 9px}
-.hide-demo .demo{display:none}
+/* Backstage-Pässe */
+.passes{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px 4px 24px;margin-top:8px}
+.pass{flex:0 0 min(300px,80vw);scroll-snap-align:start;position:relative;background:#f4f6fa;color:#0a0f1a;border-radius:16px;padding:0 0 20px;transform:rotate(var(--r,0deg));box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.pass::before{content:"";position:absolute;top:-56px;left:50%;width:16px;height:64px;margin-left:-8px;background:repeating-linear-gradient(180deg,var(--blue) 0 6px,var(--blue2) 6px 12px);border-radius:4px 4px 0 0;z-index:-1}
+.pass .hole{width:46px;height:10px;border-radius:999px;background:var(--bg);margin:14px auto 12px}
+.pass .head{background:var(--c,var(--blue));color:#04101f;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pass .head b{font-stretch:125%;font-size:22px;letter-spacing:-.01em}
+.pass .head span{font-size:13px;font-weight:700}
+.pass .body{padding:16px 18px 0}
+.pass h3{font-size:19px;color:#0a0f1a}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px}
+.pass dt{color:#5a6478}
+.pass dd{margin:0;font-weight:600}
+.pass .bar{margin:16px 18px 0;height:34px;background:repeating-linear-gradient(90deg,#0a0f1a 0 2px,transparent 2px 4px,#0a0f1a 4px 7px,transparent 7px 9px,#0a0f1a 9px 10px,transparent 10px 13px)}
+.note{color:var(--mute);font-size:14px;margin-top:6px}
+.note b{color:var(--beam)}
+.pnav{display:flex;gap:10px}
+.pnav button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.pnav button:hover{border-color:var(--blue)}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 
 /* Team */
-.team{padding-bottom:clamp(70px,9vw,120px)}
-.team-head{padding-top:clamp(70px,9vw,120px)}
-.team-head h2{font-size:clamp(34px,5.4vw,64px);font-weight:800;margin-top:10px}
-.team-img{position:relative;margin:28px 0 0;overflow:hidden;border-radius:var(--r-lg);aspect-ratio:3/2}
-.team-img img{width:100%;height:100%;object-fit:cover}
-.team-img figcaption{position:absolute;left:16px;bottom:16px;font-size:14px;color:#e6e7ea;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
-.person{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;min-width:0}
-.person img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 20%}
-.person .cap{padding:18px 20px 22px}
-.person h3{font-size:24px;font-weight:800;font-stretch:110%}
-.person .role{color:var(--wave);font-family:var(--display);font-stretch:118%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
-@media (max-width:560px){.people{grid-template-columns:1fr}.person img{aspect-ratio:2/3}}
+.team{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.team .pic{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.team .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.people{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.people div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.people span{color:var(--mute)}
 
-.at-desk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.at-desk figure{margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:3/2;min-width:0}
-.at-desk img{width:100%;height:100%;object-fit:cover}
-.at-desk figcaption{position:absolute;left:16px;bottom:16px;font-size:14px;color:#e6e7ea;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
-.at-desk figcaption b{font-weight:600;color:#fff}
-@media (max-width:600px){.at-desk{grid-template-columns:1fr}}
-
-/* Mosaik */
-.mosaic{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,18vw,240px);gap:12px}
-.mosaic figure{margin:0;border-radius:14px;overflow:hidden;background:var(--panel);min-width:0}
-.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.mosaic figure:hover img{transform:scale(1.04)}
-.mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}
-@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr}.mosaic .w2{grid-column:span 2}}
-
-/* Gallery */
-.gallery{background:var(--panel);border-block:1px solid var(--line)}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:#3a3d44 transparent;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#3a3d44;border-radius:6px}
-.card{flex:0 0 min(84vw,460px);scroll-snap-align:start;position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--panel-2)}
-.card figure{margin:0;position:relative;aspect-ratio:4/3}
-.card figure img{width:100%;height:100%;object-fit:cover}
-.card .cap{padding:20px 22px 24px}
-.card h3{font-size:22px;font-weight:700;font-stretch:105%}
-.card p{color:var(--fg-2);font-size:15px;margin-top:6px}
-.rail-ctl{display:flex;gap:10px}
-.rail-ctl button{width:40px;height:40px;border-radius:50%;border:0;background:#2a2c31;color:var(--fg);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
-.rail-ctl button:hover{background:#3a3d44}
-
-/* Material */
-.material .hero-img{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/8}
-.material .hero-img img{width:100%;height:100%;object-fit:cover}
-.material .hero-img .over{position:absolute;inset:auto 0 0 0;padding:clamp(22px,4vw,44px);background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
-.material .hero-img h2{font-size:clamp(30px,5vw,60px);font-weight:800}
-@media (max-width:600px){.material .hero-img{aspect-ratio:4/5}}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:56px}
-.spec{border-top:1px solid var(--line);padding-block:22px 26px}
-.spec h3{font-size:14px;font-family:var(--text);font-weight:600;letter-spacing:0;color:var(--fg-2);text-transform:none;line-height:1.3}
-.spec ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
-.spec li{font-size:17px}
-@media (max-width:860px){.specs{grid-template-columns:1fr 1fr}}
-@media (max-width:540px){.specs{grid-template-columns:1fr}}
-.note{color:var(--fg-3);font-size:13px;margin-top:20px}
-
-/* Ablauf */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px;min-width:0}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--display);font-stretch:120%;font-weight:800;font-size:15px;color:var(--wave);letter-spacing:.06em}
-.step h3{font-size:21px;font-weight:700;font-stretch:105%;margin-top:22px}
-.step p{color:var(--fg-2);font-size:15px;margin-top:8px}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
+/* Ablauf an der Welle */
+.flow{position:relative;margin-top:48px}
+.flow svg{position:absolute;left:0;right:0;top:0;width:100%;height:80px}
+.flow svg path{fill:none;stroke:var(--blue);stroke-width:2}
+.flow .pulse{offset-path:path("M0,40 C120,0 240,80 360,40 S600,0 720,40 960,80 1080,40 1320,0 1440,40");animation:run 6s linear infinite;fill:var(--beam)}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0;position:relative}
+.steps li{padding-top:100px;position:relative}
+.steps li::before{content:"";position:absolute;top:30px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.steps h3{font-size:19px}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
 
 /* Kontakt */
-.contact{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#0f2a52 0%,#050a14 55%,#000 100%);text-align:center}
-.contact .mark{width:84px;height:auto;aspect-ratio:auto;margin:0 auto 26px}
-.contact h2{font-size:clamp(40px,7vw,92px);font-weight:800}
-.contact .lead{margin:18px auto 0}
-form{max-width:640px;margin:48px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-form .full{grid-column:1/-1}
-label{display:block;font-size:12px;color:var(--fg-2);margin:0 0 6px 4px;font-weight:500}
-input,select,textarea{width:100%;font:17px var(--text);color:var(--fg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;transition:border-color .2s,background .2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wave);background:rgba(255,255,255,.09)}
+.contact{background:linear-gradient(180deg,var(--bg) 0%,#081a33 100%)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.direct{margin-top:32px;display:grid;gap:14px;font-size:18px}
+.direct a{text-decoration:none;font-weight:700}
+.direct small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:rgba(11,16,32,.8);border:1px solid var(--line);border-radius:20px;padding:28px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #2c3a5c;border-radius:10px;padding:12px 14px;width:100%}
 textarea{min-height:120px;resize:vertical}
-select option{background:#111}
-form .send{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
-.ok{color:#8fd19e;font-size:15px}
-@media (max-width:600px){form{grid-template-columns:1fr}}
+form .btn{grid-column:1/-1;justify-self:start;cursor:pointer;font-size:16px}
+.ok{grid-column:1/-1;color:var(--beam);font-weight:600}
 
-/* Footer */
-footer{background:var(--panel);border-top:1px solid var(--line);font-size:12px;color:var(--fg-3);padding-block:28px 40px}
-footer .row{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer a{text-decoration:none;color:var(--fg-2)}
-footer a:hover{color:var(--fg)}
-footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer img{height:20px;width:auto}
-.demo-toggle{background:none;border:1px solid var(--line);color:var(--fg-2);border-radius:999px;font:12px var(--text);padding:5px 12px;cursor:pointer}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--mute)}
+footer img{height:26px;width:auto}
+footer .links{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+.test{background:var(--beam);color:#1a1400;font-size:13px;font-weight:700;text-align:center;padding:6px 16px}
 
-/* Reveal (nur für Elemente unterhalb des ersten Bildschirms) */
-.rv{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
-.rv.pre{transform:translateY(28px);opacity:.001}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv.pre{transform:none;opacity:1}}
+@media(max-width:1080px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}nav ul{display:none}}
+@media(max-width:900px){.hero,.team,.cgrid{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:0}.flow svg{display:none}.steps li{padding:0 0 28px 44px;border-left:2px solid var(--blue);margin-left:9px}.steps li::before{top:0;left:-12px}.steps li:last-child{border-color:transparent}.stage{min-height:auto;padding-top:min(48vh,380px)}}
+@media(max-width:600px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:minmax(0,1fr);padding:20px}nav .btn{display:none}.aud{min-height:360px;padding:24px}.svc .t{padding:14px}}
+@media(prefers-reduced-motion:reduce){.beam,.flow .pulse{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="WaveGuide Event Solutions – Start"><img src="logo-waveguide.png" alt="WaveGuide Event Solutions" width="1000" height="320"></a>
+<div class="test">Testversion – Inhalte und Referenzen sind Platzhalter</div>
+<nav aria-label="Hauptnavigation">
+  <div class="wrap band" style="padding-block:0">
+    <a class="logo" href="#top" aria-label="WaveGuide Startseite"><img src="logo-waveguide.png" alt="WaveGuide Event Solutions"></a>
     <ul>
-      <li><a href="#fusion">Fusion</a></li>
-      <li><a href="#team">Team</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
-      <li><a href="#einsaetze">Einblicke</a></li>
-      <li><a href="#material">Material</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+      <li><a href="#team">Team</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
     </ul>
-    <a class="pill" href="#kontakt">Anfragen</a>
+    <div class="lang" role="group" aria-label="Sprache"><a href="#top" aria-current="true">DE</a><a href="#top" lang="en">EN</a></div>
+    <a class="btn solid" href="#kontakt">Anfragen</a>
+  </div>
+</nav>
+
+<header class="stage band" id="top">
+  <div class="photo" role="img" aria-label="Bühne mit gelben und blauen Lichtstrahlen im Nebel"></div>
+  <svg class="rig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4da3ff" stop-opacity=".6"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="by" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d" stop-opacity=".45"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g id="beams"></g>
+    <g fill="none" stroke="#3a4766" stroke-width="3"><path d="M0 70H1440M0 96H1440"/><path id="lace" d=""/></g>
+    <g id="heads"></g>
+  </svg>
+  <div class="spot" id="spot"></div>
+  <div class="shade"></div>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">StereoMike + SpotLight = WaveGuide</p>
+      <h1>Technik für Festivals und Industrie.</h1>
+      <p class="lead">Ton, Licht, Video, Bühne und Strom aus Mitterfels bei Straubing, für Bayern und darüber hinaus. Ein fester Ansprechpartner von der ersten Planung bis zum letzten Case auf dem LKW.</p>
+      <div class="ctas"><a class="btn solid" href="#kontakt">Projekt anfragen</a><a class="btn" href="#referenzen">Referenzen ansehen</a></div>
+    </div>
+    <div class="facts" aria-label="Gewerke">
+      <div><b>Ton</b><span>Line-Arrays, Monitoring, Funk</span></div>
+      <div><b>Licht</b><span>Moving Heads, Wash, Beam</span></div>
+      <div><b>Video</b><span>LED-Wände, Projektion</span></div>
+      <div><b>Bühne</b><span>Traversen, Kettenzüge, Podeste</span></div>
+      <div><b>Strom</b><span>Power Distribution, Außeneinsatz</span></div>
+    </div>
   </div>
 </header>
 
-<main id="top" lang="de">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">StereoMike + SpotLight</p>
-      <h1>Aus zwei wird <span class="w">eins.</span></h1>
-      <p class="lead">WaveGuide Event Solutions ist Ihr Partner für Veranstaltungstechnik. Ton, Licht, Video und Bühne aus einer Hand.</p>
-      <div class="ctas">
-        <a class="pill lg" href="#kontakt">Anfrage stellen</a>
-        <a class="link" href="#leistungen">Leistungen ansehen</a>
-      </div>
-    </div>
-    <div class="film">
-      <video id="film" src="waveguide-fusion.mp4" poster="fusion-poster.jpg" autoplay muted playsinline preload="auto" aria-label="Animation: Die Logos von SpotLight und StereoMike verschmelzen zum WaveGuide-Logo"></video>
-      <button class="replay" id="replay" type="button">↻ Nochmal ansehen</button>
-    </div>
-  </section>
+<svg class="cable" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C120,0 240,60 360,30 S600,0 720,30 960,60 1080,30 1320,0 1440,30"/></svg>
 
-  <!-- BUNDLE -->
-  <section class="bundle">
-    <div class="wrap">
-      <h2 id="bundle"><span>Erfahrung.</span><span>Know-how.</span><span>Material.</span><span class="b">Perfekt gebündelt.</span></h2>
-      <p class="lead rv">Mit dem Zusammenschluss von StereoMike und SpotLight bündeln wir langjährige Erfahrung, technisches Fachwissen und einen umfangreichen Materialbestand. <strong>Sie haben einen festen Ansprechpartner,</strong> der Ihre Veranstaltung von der Planung bis zum Abbau betreut.</p>
+<section class="band" id="fuer-wen">
+  <div class="wrap">
+    <h2>Für Veranstaltungen, bei denen nichts schiefgehen darf.</h2>
+    <p class="lead" style="margin-top:18px">Wir arbeiten für Veranstalter, Agenturen und Unternehmen, die verlässliche Technik und eine saubere Planung brauchen.</p>
+    <div class="split">
+      <article class="aud">
+        <img src="mosaik-4.webp" alt="Scheinwerferstrahl im roten Nebel" loading="lazy">
+        <h3>Festivals und Open Airs</h3>
+        <p>Bühnenproduktion für mehrere Tage, wechselnde Acts und Wetter, das sich nicht ankündigt. Wir planen Strom, Rigging und Changeovers so, dass der Zeitplan hält.</p>
+        <ul><li>Rider-Abgleich</li><li>Changeover-Planung</li><li>Stromversorgung</li><li>Wetterkonzept</li></ul>
+      </article>
+      <article class="aud">
+        <img src="rt-foh.webp" alt="FOH-Platz mit Licht- und Tonpult vor beleuchteter Bühne" loading="lazy">
+        <h3>Industrie und Corporate</h3>
+        <p>Produktpräsentationen, Hausmessen, Mitarbeiterevents und Galas. Klare Sprachverständlichkeit, Bild auf den Punkt und Technik, die sich ins Corporate Design fügt.</p>
+        <ul><li>Show-Control</li><li>Präsentationstechnik</li><li>Livestream-Zuspielung</li><li>Sicherheitskonzept</li></ul>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FUSION -->
-  <section class="fusion" id="fusion">
-    <div class="wrap fusion-grid">
-      <figure class="owners rv">
-        <img src="team-inhaber.webp" alt="Mike und Flo stehen mit verschränkten Armen auf der Bühne" loading="lazy">
-        <figcaption>Mike &amp; Flo</figcaption>
-      </figure>
-      <div class="fusion-txt rv">
-        <p class="eyebrow">Das Unternehmen</p>
-        <h2>Zwei Firmen. Ein Team.</h2>
-        <p class="lead">StereoMike und SpotLight treten gemeinsam als WaveGuide Event Solutions auf. Bewährte Ansprechpartner, ein erweiterter Materialbestand und gebündeltes Fachwissen unter einem Dach.</p>
-        <div class="logo-eq" aria-label="StereoMike plus SpotLight ergibt WaveGuide">
-          <span class="lg stereo"><img src="logo-stereomike.jpg" alt="StereoMike" width="512" height="219"></span>
-          <span class="op" aria-hidden="true">+</span>
-          <span class="lg spot"><img src="logo-spotlight.jpg" alt="SpotLight" width="224" height="224"></span>
-          <span class="op" aria-hidden="true">=</span>
-          <span class="lg wg"><img src="logo-waveguide.png" alt="WaveGuide Event Solutions" width="1000" height="320"></span>
-        </div>
-        <p class="owners-note"><b>Mike und Flo</b> führen WaveGuide gemeinsam als Inhaber.</p>
-      </div>
+<section class="band" id="leistungen" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Fünf Gewerke, ein Team.</h2>
+    <p class="lead" style="margin-top:18px">Einzeln oder als Komplettpaket, aufeinander abgestimmt aus einem gemeinsamen Materialbestand.</p>
+    <div class="svc">
+      <article><img src="foto-ton.webp" alt="Line-Array an der Traverse über der Bühne" loading="lazy"><div class="t"><p class="g">Ton</p><h3>Beschallung</h3><p>Line-Arrays, Monitoring, In-Ear und digitale Pulte.</p></div></article>
+      <article><img src="foto-licht.webp" alt="Bühne mit violetten und weißen Lichtstrahlen" loading="lazy"><div class="t"><p class="g">Licht</p><h3>Lichtdesign</h3><p>Moving Heads, Wash und Beam, vorab programmiert.</p></div></article>
+      <article><img src="foto-regie.webp" alt="Licht- und Tonpult am FOH-Platz" loading="lazy"><div class="t"><p class="g">Video</p><h3>Regie und Medien</h3><p>LED-Wände, Projektion, Zuspielung und Show-Control.</p></div></article>
+      <article><img src="foto-rigging.webp" alt="Line-Array und Scheinwerfer an der Traverse" loading="lazy"><div class="t"><p class="g">Bühne</p><h3>Bühne und Rigging</h3><p>Traversen, Kettenzüge und Podeste, fachgerecht geplant.</p></div></article>
+      <article><img src="foto-einmessen.webp" alt="Laptop mit Messsoftware am FOH" loading="lazy"><div class="t"><p class="g">Planung</p><h3>Technische Planung</h3><p>Einmessung, Strom- und Ablaufplanung vorab.</p></div></article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TEAM -->
-  <section class="team" id="team">
-    <div class="wrap team-head">
-      <div class="rv">
-        <p class="eyebrow">Das Team</p>
-        <h2>Unser Team.</h2>
-      </div>
-      <figure class="team-img rv">
-        <img src="foto-team.webp" alt="Lukas, Mike und Flo stehen mit verschränkten Armen auf der Bühne im blauen Licht" loading="lazy">
-        <figcaption>Von links: Lukas, Mike, Flo</figcaption>
-      </figure>
+<section class="band" id="referenzen">
+  <div class="wrap">
+    <div class="headrow">
+      <div><h2>Referenzen.</h2><p class="note"><b>Beispiel:</b> Die Pässe zeigen das Format. Echte Projekte tragen wir nach Freigabe der Kunden ein.</p></div>
+      <div class="pnav"><button type="button" id="prev" aria-label="Vorheriger Pass">‹</button><button type="button" id="next" aria-label="Nächster Pass">›</button></div>
     </div>
-    <div class="wrap">
+    <div class="passes" id="passes" tabindex="0" aria-label="Referenzprojekte"></div>
+  </div>
+</section>
+
+<section class="band" id="team" style="background:var(--bg2)">
+  <div class="wrap team">
+    <div class="pic"><img src="foto-team.webp" alt="Lukas, Mike und Flo auf der Bühne im blauen Licht" loading="lazy"></div>
+    <div>
+      <h2>Aus zwei Firmen wurde ein Team.</h2>
+      <p class="lead" style="margin-top:18px">StereoMike und SpotLight haben sich jahrelang gegenseitig ausgeholfen. Jetzt arbeiten wir unter einem Namen, mit gemeinsamem Material und gebündelter Erfahrung.</p>
       <div class="people">
-        <article class="person rv">
-          <img src="team-mike.webp" alt="Portrait von Mike mit Cap im blauen Licht" loading="lazy">
-          <div class="cap"><h3>Mike</h3><p class="role">Inhaber · Lichttechnik</p></div>
-        </article>
-        <article class="person rv">
-          <img src="team-flo.webp" alt="Portrait von Flo im blauen Licht" loading="lazy">
-          <div class="cap"><h3>Flo</h3><p class="role">Inhaber · Tontechnik</p></div>
-        </article>
-        <article class="person rv">
-          <img src="team-lukas.webp" alt="Portrait von Lukas im blauen Licht" loading="lazy">
-          <div class="cap"><h3>Lukas</h3><p class="role">Veranstaltungstechniker</p></div>
-        </article>
-      </div>
-      <div class="at-desk">
-        <figure class="rv"><img src="team-mike-licht.webp" alt="Mike am Lichtpult" loading="lazy"><figcaption><b>Mike</b> am Lichtpult</figcaption></figure>
-        <figure class="rv"><img src="team-flo-ton.webp" alt="Flo am Tonpult" loading="lazy"><figcaption><b>Flo</b> am Tonpult</figcaption></figure>
+        <div><b>Michael „Mike“ Wittenzellner</b><span>Inhaber · Licht</span></div>
+        <div><b>Florian „Flo“ Prietsch</b><span>Inhaber · Ton</span></div>
+        <div><b>Lukas Prell</b><span>Veranstaltungstechniker</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- LEISTUNGEN -->
-  <section class="sec" id="leistungen">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">Leistungen</p>
-          <h2>Veranstaltungstechnik aus einer Hand.</h2>
-        </div>
-        <p class="lead">Ob einzelnes Gewerk oder Komplettpaket: Wir stimmen alle Komponenten aufeinander ab.</p>
-      </div>
+<section class="band" id="ablauf">
+  <div class="wrap">
+    <h2>So läuft ein Projekt.</h2>
+    <div class="flow">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C120,0 240,80 360,40 S600,0 720,40 960,80 1080,40 1320,0 1440,40"/><circle class="pulse" r="6"/></svg>
+      <ol class="steps">
+        <li><h3>Anfrage</h3><p>Location, Termin, Programm und Rider.</p></li>
+        <li><h3>Konzept</h3><p>Technisches Konzept, Pläne und Angebot.</p></li>
+        <li><h3>Aufbau</h3><p>Rigging, Verkabelung, Einmessen, Probe.</p></li>
+        <li><h3>Show</h3><p>Betreuung über das gesamte Programm.</p></li>
+        <li><h3>Abbau</h3><p>Übergabe der Location wie vorgefunden.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-      <div class="bento">
-        <article class="tile t-a rv">
-          <img src="foto-licht.webp" alt="Bühne mit violetten und weißen Lichtstrahlen" loading="lazy">
-          <div class="txt">
-            <p class="tag">Lichttechnik</p>
-            <h3>Lichtdesign</h3>
-            <p>Moving Heads, Wash, Beam und Effektlicht, individuell programmiert. Vom Firmenevent bis zum Konzert.</p>
-          </div>
-        </article>
-        <article class="tile t-b rv">
-          <img src="foto-ton.webp" alt="Line-Array hängt an der Traverse über der Bühne" loading="lazy" style="object-position:50% 35%">
-          <div class="txt">
-            <p class="tag">Tontechnik</p>
-            <h3>Beschallung</h3>
-            <p>Line-Array-Systeme, Monitoring, Funkstrecken und digitale Mischpulte, betreut von erfahrenen Tontechnikern.</p>
-          </div>
-        </article>
-        <article class="tile t-c rv">
-          <img src="foto-regie.webp" alt="Licht- und Tonpult am FOH-Platz, im Hintergrund die beleuchtete Bühne" loading="lazy" style="object-position:30% 50%">
-          <div class="txt">
-            <p class="tag">Regie &amp; Video</p>
-            <h3>Regie und Medientechnik</h3>
-            <p>Licht- und Tonregie, Show-Control, LED-Wände und Projektion.</p>
-          </div>
-        </article>
-        <article class="tile t-d rv">
-          <img src="foto-rigging.webp" alt="Line-Array und Scheinwerfer hängen an der Traverse" loading="lazy" style="object-position:45% 40%">
-          <div class="txt">
-            <p class="tag">Bühne &amp; Rigging</p>
-            <h3>Bühnenbau und Rigging</h3>
-            <p>Traversenkonstruktionen, Kettenzüge und Bühnenpodeste, fachgerecht geplant und aufgebaut.</p>
-          </div>
-        </article>
-        <article class="tile t-e rv">
-          <img src="foto-einmessen.webp" alt="Laptop mit Messsoftware und Analyzer-Bildschirm während der Veranstaltung" loading="lazy" style="object-position:45% 60%">
-          <div class="txt">
-            <p class="tag">Planung</p>
-            <h3>Technische Planung</h3>
-            <p>Systemeinmessung, Power-Planung und Ablaufplanung für einen reibungslosen Veranstaltungstag.</p>
-          </div>
-        </article>
+<section class="band contact" id="kontakt">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Ihre Veranstaltung. Unsere Technik.</h2>
+      <p class="lead" style="margin-top:18px">Schicken Sie uns die Eckdaten. Wir melden uns innerhalb eines Werktags mit einem ersten Vorschlag.</p>
+      <div class="direct">
+        <a href="mailto:info@waveguide-event.de">info@waveguide-event.de<small>Allgemeine Anfragen</small></a>
+        <span><b>Telefon folgt</b><small>Direkte Nummer für kurzfristige Anfragen</small></span>
+        <span><b>Unterholzenerstraße 23<br>94360 Mitterfels</b><small>Lager und Büro, Landkreis Straubing-Bogen</small></span>
       </div>
     </div>
-  </section>
+    <form id="form" novalidate>
+      <label>Firma<input id="f-firma" name="firma" autocomplete="organization"></label>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>E-Mail<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label>Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+      <label>Datum der Veranstaltung<input id="f-datum" name="datum" type="date"></label>
+      <label>Ort / Location<input id="f-ort" name="ort"></label>
+      <label class="full">Art der Veranstaltung
+        <select id="f-art" name="art"><option>Festival / Open Air</option><option>Industrie / Messe</option><option>Produktpräsentation / Gala</option><option>Konzert / Tour</option><option>Sonstiges</option></select>
+      </label>
+      <label class="full">Ihr Vorhaben<textarea id="f-text" name="text" placeholder="Besucherzahl, Bühnengröße, benötigte Gewerke …"></textarea></label>
+      <button class="btn solid" type="submit">Anfrage senden</button>
+      <p class="ok" id="ok" hidden>Testversion: Das Formular verschickt noch nichts. Später übernimmt das ein PHP-Skript auf dem Server.</p>
+    </form>
+  </div>
+</section>
 
-  <!-- REFERENZ -->
-  <section class="sec gallery" id="einsaetze">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">Einblicke</p>
-          <h2>Vom Aufbau bis zur Veranstaltung.</h2>
-        </div>
-        <div class="rail-ctl">
-          <button type="button" id="prev" aria-label="Zurück">‹</button>
-          <button type="button" id="next" aria-label="Weiter">›</button>
-        </div>
-      </div>
-      <div class="rail" id="rail" tabindex="0" aria-label="Einblicke in unsere Arbeit, horizontal scrollbar">
-        <article class="card">
-          <figure><img src="rt-halle.webp" alt="Die leere Halle mit Stuhlreihen vor dem Aufbau" loading="lazy"></figure>
-          <div class="cap"><h3>Location</h3><p>Jede Planung beginnt mit dem Raum.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-pa.webp" alt="Line-Array schräg an der Traverse, darunter Lichtstrahlen" loading="lazy" style="object-position:50% 30%"></figure>
-          <div class="cap"><h3>Beschallung</h3><p>Geflogene Line-Arrays an der Traverse.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-einmessen.webp" alt="Messsoftware und Analyzer am FOH-Platz" loading="lazy"></figure>
-          <div class="cap"><h3>Systemeinmessung</h3><p>Abstimmung der Beschallung auf den Raum.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-buehne.webp" alt="Bühne in rotem Licht mit Nebel" loading="lazy"></figure>
-          <div class="cap"><h3>Lichtprogrammierung</h3><p>Lichtstimmungen werden vorab programmiert.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-mikro.webp" alt="Mikrofon und Monitorboxen auf der Bühne" loading="lazy"></figure>
-          <div class="cap"><h3>Bühne</h3><p>Mikrofonie, Monitoring und Fills.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-foh.webp" alt="FOH-Platz mit Licht- und Tonpult, dahinter die beleuchtete Bühne" loading="lazy"></figure>
-          <div class="cap"><h3>Regie</h3><p>Licht- und Tonregie am FOH-Platz.</p></div>
-        </article>
-        <article class="card">
-          <figure><img src="rt-show.webp" alt="Weiße und gelbe Lichtstrahlen auf der Bühne" loading="lazy"></figure>
-          <div class="cap"><h3>Veranstaltung</h3><p>Betreuung während des gesamten Programms.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- IMPRESSIONEN -->
-  <section class="sec" id="impressionen" style="padding-bottom:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">Impressionen</p>
-          <h2>Impressionen aus unseren Veranstaltungen.</h2>
-        </div>
-      </div>
-      <div class="mosaic">
-        <figure class="w2 h2 rv"><img src="mosaik-1.webp" alt="Gelbe Beams und blaue Strahler auf der Bühne" loading="lazy"></figure>
-        <figure class="h2 rv"><img src="mosaik-6.webp" alt="Rack mit Funkempfängern und Endstufen" loading="lazy"></figure>
-        <figure class="rv"><img src="mosaik-2.webp" alt="Digitales Tonpult mit beleuchteten Bedienelementen" loading="lazy"></figure>
-        <figure class="rv"><img src="mosaik-4.webp" alt="Scheinwerferstrahl im roten Nebel" loading="lazy"></figure>
-        <figure class="w2 rv"><img src="mosaik-5.webp" alt="FOH-Platz mit Lichtpult in der Halle" loading="lazy"></figure>
-        <figure class="rv"><img src="mosaik-7.webp" alt="Bühne in blauem Licht mit Subwoofern" loading="lazy"></figure>
-        <figure class="rv"><img src="mosaik-8.webp" alt="Moving Heads in Nahaufnahme" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- MATERIAL -->
-  <section class="sec material" id="material">
-    <div class="wrap">
-      <div class="hero-img rv">
-        <img src="foto-cases.webp" alt="Gestapelte Flightcases im blauen Licht" loading="lazy">
-        
-        <div class="over">
-          <p class="eyebrow">Material</p>
-          <h2>Ein gemeinsamer Materialbestand.</h2>
-        </div>
-      </div>
-      <div class="specs">
-        <div class="spec rv"><h3>Beschallung</h3><ul><li>Line-Array-Systeme</li><li>Subwoofer &amp; Fill-Systeme</li><li>Bühnenmonitoring &amp; In-Ear</li></ul></div>
-        <div class="spec rv"><h3>Regie</h3><ul><li>Digitale Mischpulte</li><li>Stageboxen &amp; Netzwerk</li><li>Funkmikrofone</li></ul></div>
-        <div class="spec rv"><h3>Licht</h3><ul><li>Moving Heads (Spot, Wash, Beam)</li><li>LED-Scheinwerfer &amp; Blinder</li><li>Lichtpulte &amp; Hazer</li></ul></div>
-        <div class="spec rv"><h3>Video</h3><ul><li>LED-Wände</li><li>Projektoren &amp; Leinwände</li><li>Zuspielung &amp; Show-Control</li></ul></div>
-        <div class="spec rv"><h3>Bühne &amp; Rigging</h3><ul><li>Traversen-Systeme</li><li>Kettenzüge</li><li>Bühnenpodeste</li></ul></div>
-        <div class="spec rv"><h3>Strom</h3><ul><li>Power Distribution</li><li>Kabelbrücken &amp; Verlängerungen</li><li>Ausrüstung für Außeneinsätze</li></ul></div>
-      </div>
-      <p class="note">Komplette Materialliste auf Anfrage.</p>
-    </div>
-  </section>
-
-  <!-- ABLAUF -->
-  <section class="sec" id="ablauf" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">Ablauf</p>
-          <h2>Ablauf einer Zusammenarbeit.</h2>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step rv"><h3>Anfrage</h3><p>Sie nennen uns Location, Termin und Anforderungen.</p></div>
-        <div class="step rv"><h3>Planung</h3><p>Wir erstellen ein technisches Konzept und ein Angebot.</p></div>
-        <div class="step rv"><h3>Aufbau</h3><p>Unser Team baut auf, richtet ein und prüft alle Systeme.</p></div>
-        <div class="step rv"><h3>Veranstaltung</h3><p>Erfahrene Techniker betreuen Ton und Licht vor Ort.</p></div>
-        <div class="step rv"><h3>Abbau</h3><p>Wir bauen ab und übergeben die Location im ursprünglichen Zustand.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section class="sec contact" id="kontakt">
-    <div class="wrap">
-      <img class="mark rv" src="logo-mark.png" alt="" width="320" height="320">
-      <h2 class="rv">Ihre Veranstaltung. Unsere Technik.</h2>
-      <p class="lead rv">Senden Sie uns Ihre Anfrage. Wir melden uns zeitnah mit einem Vorschlag.</p>
-      <form id="form" class="rv" novalidate>
-        <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="f-date">Datum der Veranstaltung</label><input id="f-date" name="date" type="date"></div>
-        <div><label for="f-type">Art der Veranstaltung</label>
-          <select id="f-type" name="type">
-            <option>Konzert / Festival</option><option>Firmenevent / Gala</option><option>Show / Theater</option><option>Stadt- / Vereinsfest</option><option>Sonstiges</option>
-          </select></div>
-        <div class="full"><label for="f-msg">Ihr Vorhaben</label><textarea id="f-msg" name="msg" placeholder="Location, Gästezahl, gewünschte Technik …"></textarea></div>
-        <div class="send"><button class="pill lg" type="submit">Anfrage senden</button><span class="ok" id="ok" role="status" aria-live="polite"></span></div>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap row">
-    <img src="logo-waveguide.png" alt="WaveGuide Event Solutions" width="1000" height="320">
-    <nav><a href="#top">Impressum</a><a href="#top">Datenschutz</a><a href="#kontakt">Kontakt</a></nav>
-    <span>© 2026 WaveGuide Event Solutions</span>
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <img src="logo-waveguide.png" alt="WaveGuide Event Solutions">
+    <div class="links"><a href="#top">Impressum</a><a href="#top">Datenschutz</a><a href="#top">AGB</a><a href="#top">Instagram</a><a href="#top">LinkedIn</a></div>
+    <span>© 2026 WaveGuide Event Solutions GmbH &amp; Co. KG · Unterholzenerstraße 23 · 94360 Mitterfels</span>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
+{
+  const passes=[
+    {k:'FESTIVAL',d:'Sommer 2026',t:'Open Air, Hauptbühne',c:'#4da3ff',r:'-2deg',rows:[['Besucher','ca. 8.000'],['Gewerke','Ton, Licht, Strom'],['Dauer','3 Tage'],['Bühne','12 × 10 m']]},
+    {k:'INDUSTRIE',d:'Frühjahr 2026',t:'Produktpräsentation',c:'#ffd84d',r:'1.5deg',rows:[['Gäste','ca. 600'],['Gewerke','Ton, Video, Licht'],['Highlight','LED-Wand 8 × 4 m'],['Aufbau','1 Tag']]},
+    {k:'GALA',d:'Herbst 2026',t:'Firmenjubiläum',c:'#f4f6fa',r:'-1deg',rows:[['Gäste','ca. 400'],['Gewerke','Komplettpaket'],['Programm','Band, Reden, Show'],['Halle','Multifunktionshalle']]},
+    {k:'KONZERT',d:'Winter 2026',t:'Hallenkonzert',c:'#4da3ff',r:'2deg',rows:[['Besucher','ca. 1.500'],['Gewerke','Ton, Licht, Rigging'],['PA','Line-Array, geflogen'],['Crew','6 Personen']]}
+  ];
+  const box=document.getElementById('passes');
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  box.innerHTML=passes.map(p=>`<article class="pass" style="--c:${p.c};--r:${p.r}"><div class="hole"></div><div class="head"><b>${esc(p.k)}</b><span>${esc(p.d)}</span></div><div class="body"><h3>${esc(p.t)}</h3><dl>${p.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div><div class="bar" aria-hidden="true"></div></article>`).join('');
+  const step=d=>{const w=box.querySelector('.pass').offsetWidth+22;box.scrollBy({left:d*w,behavior:'smooth'})};
+  document.getElementById('prev').onclick=()=>step(-1);
+  document.getElementById('next').onclick=()=>step(1);
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-// Video: einmal abspielen, Button zum Wiederholen
-const v=document.getElementById('film'), rp=document.getElementById('replay');
-rp.addEventListener('click',()=>{try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}});
+  // Traverse mit Moving Heads und Beams
+  const fills=['bw','bb','by','bb','bw','by','bb','bw'];
+  const n=8,beams=[],heads=[];
+  for(let i=0;i<n;i++){
+    const x=110+i*(1220/(n-1)),a=-18+((i*37)%30),b=a+(i%2?-24:24);
+    beams.push(`<polygon class="beam" style="--a:${a}deg;--b:${b}deg;transform-origin:${x}px 108px" points="${x-7},108 ${x+7},108 ${x+120},900 ${x-120},900" fill="url(#${fills[i]})"/>`);
+    heads.push(`<rect x="${x-14}" y="96" width="28" height="12" rx="3" fill="#1b2336"/><circle cx="${x}" cy="114" r="9" fill="#0d1220" stroke="#3a4766" stroke-width="2"/><circle cx="${x}" cy="114" r="4" fill="#fff" opacity=".9"/>`);
+  }
+  document.getElementById('beams').innerHTML=beams.join('');
+  document.getElementById('heads').innerHTML=heads.join('');
+  let lace='';for(let x=0;x<1440;x+=40)lace+=`M${x} 70L${x+20} 96L${x+40} 70`;
+  document.getElementById('lace').setAttribute('d',lace);
 
-// Wörter "Erfahrung. Know-how. Material." beim Scrollen aufleuchten lassen
-const words=[...document.querySelectorAll('#bundle span')];
-function lightWords(){
-  const vh=innerHeight;
-  words.forEach(w=>{const r=w.getBoundingClientRect();w.classList.toggle('on',r.top<vh*0.72)});
+  // Verfolger-Spot
+  const stage=document.querySelector('.stage'),spot=document.getElementById('spot');
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();spot.style.setProperty('--x',(e.clientX-r.left)+'px');spot.style.setProperty('--y',(e.clientY-r.top)+'px')});
+
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
 }
-addEventListener('scroll',lightWords,{passive:true});addEventListener('resize',lightWords);lightWords();
-
-// Reveal nur für Elemente, die beim Laden unterhalb des Bildschirms liegen
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)}});
-}
-
-// Galerie-Pfeile
-const rail=document.getElementById('rail');
-const step=()=>{const c=rail.querySelector('.card');return c?c.getBoundingClientRect().width+18:300};
-document.getElementById('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
-document.getElementById('next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
-
-// Formular (Demo, sendet noch nicht)
-document.getElementById('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const ok=document.getElementById('ok'), f=e.target;
-  if(!f['f-name'].value.trim()||!/^\S+@\S+\.\S+$/.test(f['f-mail'].value)){ok.style.color='#ff8a7a';ok.textContent='Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.';return}
-  ok.style.color='';ok.textContent='Vielen Dank für Ihre Anfrage. (Hinweis: Das Formular ist noch nicht mit einem Postfach verbunden.)';
-});
-
 </script>
-
 </body>
 </html>
